@@ -1,0 +1,51 @@
+@font-face {
+    font-family: 'printstop';
+    src: url('/thirdparty/css/fonts/printstop.eot?m7suq4');
+    src: url('/thirdparty/css/fonts/printstop.eot?m7suq4#iefix') format('embedded-opentype'), url('/thirdparty/css/fonts/printstop.ttf?m7suq4') format('truetype'), url('/thirdparty/css/fonts/printstop.woff?m7suq4') format('woff'), url('/thirdparty/css/fonts/printstop.svg?m7suq4#printstop') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+[class^="icon-"],
+[class*=" icon-"] {
+    /* use !important to prevent issues with browser extensions that change fonts */
+    font-family: 'printstop' !important;
+    speak: never;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    /* Better Font Rendering =========== */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-water_bottle:before {
+    content: "\e900";
+}
+
+.icon-headphones:before {
+    content: "\e901";
+}
+
+.icon-person_apron:before {
+    content: "\e902";
+}
+
+.icon-contextual_token:before {
+    content: "\e903";
+}
+
+.icon-apparel:before {
+    content: "\e904";
+}
+
+.icon-badge:before {
+    content: "\e905";
+}
+
+.icon-quote-icon:before {
+    content: "\e906";
+}

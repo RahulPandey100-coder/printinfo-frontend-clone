@@ -1,0 +1,124 @@
+$theme-colors: (
+  "primary":    $brand-primary,
+  "secondary":  $brand-secondary,
+  "success":    $brand-success,
+  "info":       $brand-info,
+  "light":      $brand-light,
+  "danger":     $brand-danger,
+  "warning":    $brand-warning,
+  "dark":       $brand-dark,    
+);
+
+$custom-colors: (
+    "color-gray" : $color-gray,
+    "light-gray": $light-gray,    
+    "dark-black": $dark-black,
+);
+
+// Merge the maps
+$theme-colors: map-merge($theme-colors, $custom-colors);
+
+@import "../../../../thirdparty/bootstrap/scss/bootstrap";
+
+
+@import url("https://use.typekit.net/cog6smt.css");
+
+:root {  
+  --bs-body-font-family: 'Nunito', sans-serif;
+  --bs-black: #222222;
+  --bs-white: #fffffc;
+  --bs-body-bg: #fffffc;
+  --bs-white-500: rgba(255, 255, 255, 0.75);
+  --bs-info: #FAD662;
+  --bs-primary:  #ED1C24;
+  --bs-success:  #4A9761;
+  --bs-secondary:  #6D6D6D;
+  --bs-light:   #F4F2EF;
+  --bs-danger: #ED1C24;
+  --bs-warning: #ED1C24;
+  --bs-dark:  #0F0F0F;
+  --bs-blue: #4583FA;
+  --bs-green: #0EBA42;
+  --bs-interaction: #F6F6EC;
+  --bs-light-green: #E7F8EC;
+  --bs-light-blue: #ECF3FF;
+  --bs-secondary-color:#6D6D6D;
+  --bs-body-color: #2E2E2E;
+  --bs-card-title-color: #222222;
+  --bs-heading-color: #222222;
+  --star-background: #0EBA42;
+  --star-color: #D5D5D5;
+  --star-size: 1.5rem;
+  --star-size-lg: 2rem;
+  --bs-dropdown-item-padding-x: 0.75rem;
+  --bs-dropdown-item-padding-y: 0.5rem;
+  --bs-dropdown-link-active-bg: $brand-info !important;
+  --bs-border-color: #E6E6E6;
+  --bs-border-width: 1px;
+  --bs-border-width-lg: .125rem;
+  --bs-border-radius: .25rem;
+  --bs-border-radius-lg: .375rem;
+  --bs-body-line-height: 1.4;
+  --bs-breadcrumb-font-size: .75rem;
+  --bs-breadcrumb-item-weight: 500;
+  --bs-breadcrumb-color: #505050;
+  --bs-breadcrumb-item-active-color: #505050;
+  --bs-bg-color: $bg-color;
+  --bs-accordion-active-color: $bg-color !important;
+  --bs-accordion-btn-color: $bg-color !important;
+  --bs-primary-500:  rgba(237, 28, 36, .05);
+}
+
+// alert code
+.alert {
+  --bs-alert-color: var(--bs-white);
+  --bs-alert-link-color: var(--bs-white);
+}
+.alert-primary  {
+  --bs-alert-bg: #ED1C24;
+  --bs-alert-border-color: #ED1C24;
+}
+.alert-info {
+  --bs-alert-bg: #FAD662;
+  --bs-alert-border-color: #FAD662;
+}
+.alert-dark {
+  --bs-alert-bg: #0F0F0F;
+  --bs-alert-border-color: #0F0F0F;
+}
+.alert-light {
+  --bs-alert-bg: #F4F2EF;
+  --bs-alert-border-color: #F4F2EF;
+}
+.alert-secondary {
+  --bs-alert-bg: #6D6D6D;
+  --bs-alert-border-color: #6D6D6D;
+}
+.alert-success {
+  --bs-alert-bg: #4A9761;
+  --bs-alert-border-color: #4A9761;
+}
+.alert-danger {
+  --bs-alert-bg: #F75C46;
+  --bs-alert-border-color: #F75C46;
+}
+.alert-warning {
+  --bs-alert-bg: #F68511;
+  --bs-alert-border-color: #F68511;
+}
+.nav-tabs {
+  --bs-nav-link-font-weight: 400;
+  --bs-nav-link-font-size: 12px;
+  --bs-nav-link-color:#0D0D0D;
+  --bs-nav-tabs-link-active-color: #0D0D0D;
+  --bs-nav-tabs-link-hover-color: #0D0D0D;
+  .nav-link {
+    &:hover, &:focus {
+      color: var(--bs-nav-link-color);
+    }
+  }
+
+  @include mq('tablet') {
+    --bs-nav-link-font-size: 14px;
+  }
+}

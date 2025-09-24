@@ -1,0 +1,165 @@
+/*Fonts path*/
+@mixin font-face($style-name, $file, $category:"") {
+    $filepath: "../fonts/" + $file;
+    @font-face {
+        font-family: "#{$style-name}";
+        src: url($filepath + ".woff2") format('woff2'), url($filepath + ".woff")  format('woff');
+        font-display:swap;
+    }
+    %#{$style-name} {
+        font: {
+            @if $category != "" {
+                family: "#{$style-name}", #{$category};
+            }
+            @else {
+                family: "#{$style-name}";
+                weight: normal;
+            }
+        } 
+    }
+}
+@mixin pseudo($display: block, $pos: absolute, $content: ''){
+    content: $content;
+    display: $display;
+    position: $pos;
+}
+@mixin input-placeholder {
+    &.placeholder { @content; }
+    &:-moz-placeholder { @content; }
+    &::-moz-placeholder { @content; }
+    &:-ms-input-placeholder { @content; } 
+    &::-webkit-input-placeholder { @content; }
+}
+@mixin radius($radius) { 
+	border-radius: $radius; 
+	-moz-border-radius: $radius; 
+	-webkit-border-radius: $radius;
+}
+@mixin opacity($opacity) {
+  opacity: $opacity;
+  $opacity-ie: $opacity * 100;
+  filter: alpha(opacity=$opacity-ie); //IE8
+}
+/*************** background opacity and gradient *******************/
+@mixin bg-opacity($color, $opacity) {
+  background: $color;
+  background: rgba($color, $opacity);
+}
+@mixin linear-gradient($direction, $gradients...) {  
+	background-color: nth($gradients, 1);  
+	background: linear-gradient($direction, $gradients...);
+	background: -webkit-linear-gradient($direction, $gradients...);
+	background: -moz-linear-gradient($direction, $gradients...);
+	background: -ms-linear-gradient($direction, $gradients...);
+	background: -o-linear-gradient($direction, $gradients...);	
+}
+/*************** Shadow *******************/
+@mixin box-shadow($top, $left, $blur, $spread, $color, $inset: false) {
+  @if $inset {
+	-webkit-box-shadow:inset $top $left $blur $spread $color;
+	-moz-box-shadow:inset $top $left $blur $spread $color;
+	box-shadow:inset $top $left $blur $spread $color;
+  } @else {
+	-webkit-box-shadow: $top $left $blur $spread $color;
+	-moz-box-shadow: $top $left $blur $spread $color;
+	box-shadow: $top $left $blur $spread $color;
+  }
+}
+@mixin text-shadow($top, $left, $blur, $color, $inset: false) {
+  @if $inset {
+	-webkit-text-shadow:inset $top $left $blur $color;
+	-moz-text-shadow:inset $top $left $blur $color;
+	text-shadow:inset $top $left $blur $color;
+  } @else {
+	-webkit-text-shadow: $top $left $blur $color;
+	-moz-text-shadow: $top $left $blur $color;
+	text-shadow: $top $left $blur $color;
+  }
+}
+/*************** Transform *******************/
+@mixin transform-origin($val) {
+  -webkit-transform-origin: $val;
+  -moz-transform-origin: $val;
+  -ms-transform-origin: $val;
+  transform-origin: $val;
+}
+@mixin transform ($origin) {
+	-moz-transform: $origin;
+		 -o-transform: $origin;
+		-ms-transform: $origin;
+	-webkit-transform: $origin;
+		  transform: $origin;
+}
+@mixin transform-style($val) {
+  -webkit-transform-style: $val;
+  -moz-transform-style: $val;
+  -ms-transform-style: $val;
+  transform-style: $val;
+}
+@mixin perspective($val) {
+  -webkit-perspective: $val; 
+  -moz-perspective: $val; 
+  -ms-perspective: $val; 
+  perspective: $val;
+}
+/*************** Transition *******************/
+@mixin transition($val) {
+	-webkit-transition: $val;
+	-moz-transition: $val;
+	-ms-transition: $val;
+	-o-transition: $val;
+	transition: $val;
+}
+/*************** Animation *******************/
+@mixin keyframes($animation-name) {
+	@-webkit-keyframes #{$animation-name} {
+		@content;
+	}
+	@-moz-keyframes #{$animation-name} {
+		@content;
+	}  
+	@-ms-keyframes #{$animation-name} {
+		@content;
+	}
+	@-o-keyframes #{$animation-name} {
+		@content;
+	}  
+	@keyframes #{$animation-name} {
+		@content;
+	}
+}
+@mixin animation($str) {
+	  -webkit-animation: #{$str};
+	  -moz-animation: #{$str};
+	  -ms-animation: #{$str};
+	  -o-animation: #{$str};
+	  animation: #{$str};      
+}
+@mixin appearance($value) { 
+	 -webkit-appearance: $value; 
+	 -moz-appearance: $value; 
+	 appearance: $value;
+}
+/*************** Media Query *******************/
+$breakpoints: (
+    "phone":        360px,
+    "phone-wide":   576px,
+    "tablet-small": 640px,
+    "tablet":       768px,
+    "tablet-pro":   800px,
+    "tablet-wide":  992px,
+    "desktop":      1248px,
+    "desktop-pro":  1200px,
+    "desktop-wide": 1440px
+);
+@mixin mq($width, $type: min) {
+    @if map_has_key($breakpoints, $width) {
+        $width: map_get($breakpoints, $width);
+        @if $type == max {
+            $width: $width - 1px;
+        }
+        @media only screen and (#{$type}-width: $width) {
+            @content;
+        }
+    }
+}

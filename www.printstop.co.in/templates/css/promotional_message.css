@@ -1,0 +1,203 @@
+.main_left,
+.toggle-cls-element {
+    left: 0
+}
+
+.slideOutTip {
+    font-size: 13px;
+    height: 28px;
+    left: 0;
+    overflow: hidden;
+    padding: 3px;
+    position: absolute;
+    top: 0;
+    margin-bottom: 0;
+    z-index: 9999
+}
+
+.toggle-cls-element,
+.toggle-cls-element-right {
+    top: 0;
+    border-radius: 5px;
+    margin: 40px 0 40px 20px;
+    z-index: 9999
+}
+
+.slideOutTip:hover {
+    box-shadow: 0 0 1px #999
+}
+
+.tipVisible {
+    cursor: pointer;
+    height: 22px
+}
+
+.tipTitle {
+    float: left;
+    font-size: 15px !important;
+    line-height: 22px;
+    white-space: nowrap;
+    margin: 0
+}
+
+.tipIcon {
+    border-radius: 10px !important;
+    float: left;
+    height: 20px;
+    margin-right: 7px;
+    margin-top: 1px;
+    width: 20px
+}
+
+.plusIcon {
+    background: url("/templates/images/plus.gif") center center no-repeat rgba(0, 0, 0, 0);
+    height: 13px;
+    margin: 4px;
+    transition: transform .2s linear;
+    width: 13px
+}
+
+.slideOutTip.isOpened {
+    z-index: 10000
+}
+
+.slideOutTip.isOpened .plusIcon {
+    transform: rotate(45deg)
+}
+
+.openLeft .tipIcon {
+    float: right;
+    margin: 0 0 0 8px
+}
+
+.openLeft .tipTitle {
+    float: right;
+    padding: 0 0 0 5px
+}
+
+.openLeft .slideOutContent {
+    margin-top: 22px
+}
+
+.openLeft.openTop .slideOutContent {
+    margin-top: 0
+}
+
+.slideOutContent {
+    display: none;
+    font-size: 11px;
+    padding: 10px
+}
+
+.main>span {
+    display: none
+}
+
+.main {
+    position: relative
+}
+
+.main_left,
+.main_right {
+    position: fixed;
+    z-index: 9999
+}
+
+.main_right {
+    right: 0
+}
+
+.spaceBottom {
+    margin: 0 0 10px
+}
+
+.spaceTop {
+    margin: 10px 0 0
+}
+
+.awesome-bar_container::after,
+.clear {
+    clear: both
+}
+
+.toggler {
+    width: 500px
+}
+
+#effect h3 {
+    text-align: center
+}
+
+.awesome-bar {
+    display: block;
+    transition: top .8s;
+    width: 100%;
+    z-index: 999
+}
+
+.awesome-bar_container {
+    display: block;
+    margin: 0 auto;
+    max-width: 80em;
+    padding: .7em 40px .7em .625em;
+    width: 100%
+}
+
+.awesome-bar_close,
+.toogle-bar_close {
+    cursor: pointer;
+    display: block;
+    font-size: 13px;
+    height: 20px;
+    position: absolute;
+    text-align: center;
+    width: 20px
+}
+
+.awesome-bar_container::after,
+.awesome-bar_container::before {
+    content: " ";
+    display: table
+}
+
+.awesome-bar_brand {
+    float: left;
+    margin: 3px 45px 0 0
+}
+
+.awesome-bar_message {
+    float: left;
+    font-weight: 700;
+    line-height: 1.8
+}
+
+.awesome-bar_action {
+    background: #49b7e5;
+    float: right;
+    margin-bottom: 0
+}
+
+.awesome-bar_close {
+    color: #fff;
+    right: 11px;
+    top: 16px
+}
+
+.awesome-bar.show {
+    backface-visibility: hidden;
+    top: 0;
+    transform: translateZ(0)
+}
+
+.awesome-bar_close:hover,
+.toogle-bar_close:hover {
+    background-color: rgba(0, 0, 0, .3);
+    border-radius: 50%
+}
+
+.toogle-bar_close {
+    color: #00000;
+    padding-top: 0;
+    right: 0;
+    top: 0
+}

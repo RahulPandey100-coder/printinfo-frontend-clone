@@ -1,0 +1,110 @@
+$brand-primary:  #ED1C24;
+$brand-info:  #FAD662;
+$brand-success:  #4A9761;
+$brand-success-500:  #0EBA42;
+$brand-success-300:  #E7F8EC;
+$brand-secondary:  #6D6D6D;
+$brand-light:   #F4F2EF;
+$brand-danger: #F75C46;
+$brand-warning: #F68511;
+$brand-dark:  #0F0F0F;
+$color-gray: #2E2E2E;
+$light-gray: #505050;
+$bg-color: #FFFFFC;
+$dark-black: #0D0D0D;
+
+/*** variable ***/
+$card-title-color:#222222;
+$hover-color:#F6F6EC;
+$focus-color:rgba(250, 185, 185, 0.35);
+$link-decoration:   none;
+$rfs-base-font-size: 13.6px;
+
+//input
+$input-placeholder-color:#6D6D6D;
+$input-padding-y: 10.5008px;
+$input-padding-x: 24px;
+$input-font-family: 'Nunito', sans-serif;
+$input-font-size: 14px;                  
+$input-font-weight: 400;
+$input-line-height: 1.35;
+
+
+$line-height-base: 1.5;
+$line-height-lg: 1;
+$line-height-sm: 1;
+
+
+/*** button variable ***/
+$btn-link-hover-color:        $brand-primary;
+$btn-font-family:             "Nunito", sans-serif;
+$btn-font-size:               16px;
+
+$input-focus-border-color:    $brand-primary;
+$input-btn-focus-box-shadow:  none;
+$enable-negative-margins: true;
+$container-max-widths: (
+  xl: 100%,
+  xxl: 90rem
+);
+// $form-check-input-checked-bg-color: #ffffff;
+// $form-check-input-checked-border-color: #212121;
+
+// $form-check-input-checked-bg-image:       url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='#{$brand-info}' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/></svg>");
+// $form-check-radio-checked-bg-image:       url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='2' fill='#{$brand-info}'/></svg>");
+// $form-check-input-indeterminate-bg-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='#{$brand-info}' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/></svg>");
+
+
+$list-group-border-radius:          4px;
+$list-group-item-padding-y:         12px;
+$list-group-hover-bg:               $brand-primary;
+$list-group-action-hover-color:     #ffffff;
+
+$font-weight-bolder: 800;
+
+$btn-border-radius: .25rem;
+
+// btn lg
+$btn-padding-y-lg: 1rem;
+$btn-padding-x-lg: 1rem;
+$btn-font-size-lg: 18px;
+
+// btn sm
+$btn-padding-y-sm: .75rem;
+$btn-padding-x-sm: .75rem;
+$btn-font-size-sm: .875rem;
+
+// border radius
+$border-radius-lg: .375rem;
+
+
+
+/*** display font variable ***/
+$display-font-sizes: (
+  1: 224px,
+  2: 72px,
+  3: 64px,
+  4: 56px,
+  5: 14px,
+  6: 12px
+);
+
+// Customize the spacing scale
+$spacers: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 1rem,
+  4: 1.5rem,
+  5: 3rem,
+  10: .625rem, // Extra custom spacer 10px
+  12: 0.75rem, // Extra custom spacer 12px
+  20: 1.25rem,      // Extra custom spacer 20px
+  30: 1.875rem,      // Extra custom spacer 30px
+  32: 2rem,      // Extra custom spacer 32px
+  40: 2.5rem,      // Extra custom spacer 40px
+  50: 3.125rem,  // Extra custom spacer 50px
+  60: 3.75rem,      // Extra custom spacer 60px
+  80: 5rem,   // Extra custom spacer 80px
+  100: 6.25rem,   // Extra custom spacer 100px
+);

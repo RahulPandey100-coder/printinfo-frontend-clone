@@ -1,0 +1,334 @@
+header {
+    .searchbox {
+        @include mq('desktop-pro') {
+            width: auto !important;
+        }
+        .header-search {
+            flex-grow: 1;
+            .search-icon {
+                .twitter-typeahead {
+                    width: 100%;
+    
+                    &::after {
+                        left: .625rem;
+                        right: auto;
+                        color: #6D6D6D;
+                        line-height: 2.7;
+                        @include mq('desktop-pro') {
+                            left: 1.1875rem;
+                        }
+                    }
+                    .form-control {
+                        border-radius: 1.875rem;
+                        padding-left: 2.5rem !important;
+
+                        @include mq('desktop-pro') {                            
+                            padding-left: 3rem !important;
+                        }
+                    }                    
+                    i {color: #6D6D6D;}
+                }
+            }
+            .advance-search-dropdown {
+                top: 100%;
+                left: 0;
+                right: 0;
+                margin: auto;
+            }
+        }
+    } 
+    .top-header {
+        padding-bottom: .5rem;
+        .container {
+            @include mq('desktop-wide') {
+                padding-inline: 2rem;
+            }
+        }
+        .top-links {
+            display: flex;gap: .25rem;
+            li {
+                &.list-inline-item {
+                    margin: 0 !important;
+                    @include border-radius(.25rem);
+                    @include mq('desktop-pro') {min-width: 4rem;}
+
+                    a {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        @include fontSize(12px);
+                        font-weight: 500;
+                        color: $color-gray;
+                        position: relative;
+                        z-index: 0;
+                        padding: .5rem;
+                        overflow: hidden;
+
+                        @include mq('tablet') {padding: 0.25rem 0.5rem;}
+
+                        img {                             
+                            max-width: 1.6rem;
+                            max-height: 1.6rem;
+                            @include mq('tablet') {
+                                max-width: 1.75rem;
+                                max-height: 1.75rem;
+                            }
+                        }
+
+                        span {
+                            margin-top: .125rem;
+                            line-height: 1.35;
+                            letter-spacing: 0.015rem;
+
+                            &:not(.badge) {
+                                display: none;
+                                @include mq('desktop-pro') { display: block; }
+                            }
+                        }
+
+                        &:before {
+                            content: "";
+                            position: absolute;
+                            z-index: -1;
+                            top: 0;
+                            right: 0;
+                            bottom: 0;
+                            left: 0;
+                            margin: auto;
+                            background-color: $focus-color;
+                            height: 0;
+                            width: 0;
+                            border-radius: 100%;
+                            transform: scale(0);
+                            transform-origin: 50% 50%;
+                            transition: transform 1s ease-out;
+                        }    
+                        &.dropdown-toggle {
+                            &::after  {display: none;}
+                        }
+                        &:focus, &:focus-visible, &:focus-within &.active {
+                            &:before { transform: scale(2); width: 100%; height: 100%; }
+                        }
+
+                        .cart_count {
+                            padding: 3px;
+                            position: absolute;
+                            top: .125rem;
+                            right: .125rem;
+                            color: #fff;
+                            font-size: .625rem;
+                            width: 1.125rem;
+                            height: 1.125rem;
+                            line-height: 1;
+                            padding: 3px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            background-color: $brand-primary;
+                            @include mq('tablet') {
+                                width: 1.25rem;
+                                height: 1.25rem;
+                                top: 0;
+                                right: 0;
+                            }
+                            @include mq('desktop') {right: 0.625rem;}
+                        }
+                    }
+                }
+                &:hover {
+                    background-color: $hover-color;        
+                }
+            }
+        }
+    }
+    .navbar {
+        transition: top 0.3s ease-in-out;
+        width: 100%;
+        position: absolute !important;
+        top: 0 !important;
+
+        @include mq('desktop-pro') {z-index: -1;}        
+
+        &.is-visible {
+            position: relative !important;
+            top: 0 !important;
+        }
+        &.is-hidden {
+            position: absolute !important;
+            top: -3.75rem !important;
+            z-index: -1;
+            width: 100%;
+            left: 0 !important;
+            right: 0 !important;
+        }
+      
+        .navbar-toggler {
+            top: .625rem;
+            left: 0;
+        }
+        .navbar-collapse { 
+            .navbar-nav {
+                justify-content: space-between !important;
+                margin: 0 auto !important;
+                flex-wrap: nowrap;                
+
+                @include mq('desktop-wide') {padding-inline: 1.25rem;}
+    
+                .nav-item {
+                    .nav-link {
+                        color: var(--bs-body-color);
+                        letter-spacing: .025rem;
+                        line-height: 1.25;
+                        font-family: "Nunito", sans-serif;
+                        font-size: 0.875rem !important;
+                        line-height: 1.35;
+                        letter-spacing: 0.0325rem;
+                        &::before {
+                            content: "";
+                            background-color: $brand-primary;
+                            width: 0%;
+                            height: 2px;
+                            position: absolute;
+                            bottom: 0;
+                            left: 0;
+                            right: 0;
+                            margin: 0 auto;
+                            transition: width 0.5s ease;    
+                        }
+                        
+                        &:hover, &:focus {
+                            &::before {width: 100%;}
+                        }
+                    }
+                    &.submenu_custom_link {
+                        .nav-link {
+                            &:after {
+                                display: none;
+                            }
+                        }
+                    }
+                    > .row {
+                        position: absolute;
+                        top: 100%;
+                        width: 100%;
+                        height: 100vh;
+                        background-color: #fff;
+                    }
+                    .dropdown-menu {
+                        box-shadow: 0 10px 16px 0 rgba(0, 0, 0, 0.06);
+                        background: #FFFFFC;
+                        @include transition(all 0.3s ease);       
+
+                        > .container {
+                            padding-inline: 2rem;
+                        }
+                        .sub-menu {  
+                            a {
+                                .fa-arrow-up-right { transform: translateX(0); transition: all 0.2s ease;}
+                                &:hover, &:focus, &:active {
+                                    .fa-arrow-up-right { transform: translateX(5px); }
+                                }
+                            }                       
+                            .sub-sub-menu {
+                                li {
+                                    &:not(:last-child) {margin-bottom: 0.3rem;}
+                                    a {
+                                        &::before {
+                                            content: "\e09f";
+                                            font-family: "Font Awesome 6 Pro";
+                                            color: $brand-primary;
+                                            position: absolute;
+                                            right: 0px;
+                                            top: 0;
+                                            visibility: hidden;
+                                            opacity: 0;
+                                            line-height: 1.4;
+                                            transition: all 0.2s ease;
+                                            transform: translateX(0);
+                                        }
+                                        &:hover::before, 
+                                        &:focus::before {
+                                            visibility: visible;
+                                            opacity: 1;
+                                            transform: translateX(20px);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }            
+            }
+        }
+       
+    }
+    @media (max-width: 1200px) {
+        &.header-fix {
+            .navbar-toggler,
+            .top-links,
+            .navbar-brand {display: none;}
+        }
+    }
+    .pushNav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: #fff;
+        height: 100vh;
+        max-width: 19.3125rem;
+        transform: translateX(-100%);
+        transition: all 0.5s ease;
+        list-style: none;
+        
+        a { padding-block: .5rem; }
+        .mobTitle {font-size: 1.125rem;}
+
+        li {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        &.navActive {
+            transform: translateX(0%);
+        }
+        li {
+            .sub_menu {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                transform: translateX(-100%);
+                transition: all 0.5s ease;
+                background-color: #fff;
+                padding: 20px;
+
+                &.open {
+                    transform: translateX(0%);
+                }
+            }
+        }
+    }
+}
+.screen {
+    background: rgba(0, 0, 0, 0.3);    
+    height: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    z-index: 0;
+
+    &.pushNavIsOpen {
+        height: 100%;
+        opacity: 1;
+    }
+}
+.accountPageBody {
+    height: calc(100dvh - 97px);
+    z-index: 20;
+    transition: all 0.5s ease;
+    transform: translateX(-100%);
+    &.show {transform: translateX(0%);}
+}
+.account-menu{ .dropdown-menu{ li{ span{ display: block !important; } } } }
